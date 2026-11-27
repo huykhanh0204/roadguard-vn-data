@@ -1,6 +1,6 @@
 {
-  "version": "caobang-reviewed-initial",
-  "source": "ROADGUARD VN - verified points only (initial empty set)",
-  "verifiedAt": "2026-11-28",
+  "version": "caobang-reviewed-20261127",
+  "source": "ROADGUARD VN - reviewed candidates (OSM ODbL + manually supplied evidence)",
+  "verifiedAt": "2026-11-27",
   "hazards": []
 }
