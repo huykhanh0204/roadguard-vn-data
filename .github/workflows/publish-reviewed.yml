@@ -1,0 +1,31 @@
+name: Publish reviewed hazards
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 2 * * *' # 09:20 Vietnam time; scheduling is best effort
+  push:
+    paths:
+      - 'data/reviewed.csv'
+      - 'tools/traffic_data.py'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Export ONLY manually approved alerts
+        run: python3 tools/traffic_data.py export --review data/reviewed.csv --output data/hazards.json
+      - name: Commit published JSON if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/hazards.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish reviewed hazard dataset'
+            git push
+          fi
